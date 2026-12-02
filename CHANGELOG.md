@@ -1,15 +1,13 @@
 # Changelog
 
-## v0.2.0 — 2026-10-28
+## [2.0.0] - 2026-12-02
 
-- Replace the generic box view with an Anatomy container cutaway in the tool and company PDF.
-- Add an empty-container preview, cumulative layer and view-angle controls, and a wider result area with compact mobile carton inputs.
-- Show all real grid positions up to 1,800 cartons; retain bounded previews for larger or heuristic loads.
-- Preserve calculation and worker code, payload/door validation, uncertainty and all existing inputs.
-- Retain Anatomy MIT license and provenance.
+## Highlights
 
-## v0.1.0 — 2026-10-28
+- Supports loose carton loading, Palletized Mode (EUR / US GMA / Asia 1100 pallets with overhang/tare checks), and Mixed-SKU Mode (2–6 SKUs).
+- Automatic Bottleneck (Volume vs Payload vs Door vs Custom Max Layers) and Longitudinal/Lateral Center-of-Gravity balance diagnostics.
+- Pointer-drag 3D container cutaway with Iso/Side/Top pills, cumulative layer playback, incoming Carton Packing handoffs, JSON/CSV export, and A4 PDF.
+- Unified Hengliyuan v2.0 design system, mobile sticky result summary bar, JSON/CSV local project persistence, and cross-tool workflow handoffs.
+- Upgraded standalone shell with 7-tool suite switcher, EN / 中文 toggle, interactive inquiry summary dialog, and offline PWA support (`manifest.webmanifest` + `sw.js`).
+- Verified locally with unit tests, release security/provenance gate, production Vite build, and headless Chromium QA across desktop (1440px) and mobile (390px).
 
-- Initial independent release of Hengliyuan Container Loading Calculator.
-- Preserve verified calculation rules, uncertainty and privacy limits.
-- Add team cover, clickable company links, documentation, CI and Pages.

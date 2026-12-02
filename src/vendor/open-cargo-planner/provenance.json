@@ -9,7 +9,8 @@
   "changes": [
     "TypeScript syntax stripped with Node standard library",
     "Payload cap applied to full column, not just the first box",
-    "Stackable and maximum stack-layer options enforced"
+    "Stackable and maximum stack-layer options enforced",
+    "Optional x-first horizontal partition compared with the original y-first partition to retain rotated-carton side gaps"
   ],
-  "verifiedOn": "2026-10-27"
+  "verifiedOn": "2026-10-28"
 }

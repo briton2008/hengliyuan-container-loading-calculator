@@ -1,13 +1,26 @@
 {
   "repo": "hengliyuan-container-loading-calculator",
   "title": "Hengliyuan Container Loading Calculator",
-  "component": "container-loading",
+  "short": "3D container & pallet load planner",
   "slug": "container-loading-calculator",
-  "description": "Compare 20GP, 40GP and 40HC container loads from measured cartons, with 3D views and company PDF.",
+  "component": "container-loading",
+  "version": "2.0.0",
+  "description": "Compare 20GP, 40GP, 40HC, 20RF, and 40RH container loads in a Web Worker, plan palletized EUR/US/Asia loads or 2–6 SKU mixes, inspect Center-of-Gravity balance, and rotate 3D cutaway views.",
   "features": [
-    "Compare three editable container examples, payload and door limits.",
-    "Customer-measured cartons, allowed orientations, stacking, reserves and optional order counts.",
-    "Independent geometry checks, Anatomy container cutaway, cumulative layers and company-template review PDF."
+    "Supports loose carton loading, Palletized Mode (EUR / US GMA / Asia 1100 pallets with overhang/tare checks), and Mixed-SKU Mode (2–6 SKUs).",
+    "Automatic Bottleneck (Volume vs Payload vs Door vs Custom Max Layers) and Longitudinal/Lateral Center-of-Gravity balance diagnostics.",
+    "Pointer-drag 3D container cutaway with Iso/Side/Top pills, cumulative layer playback, incoming Carton Packing handoffs, JSON/CSV export, and A4 PDF."
   ],
-  "limit": "Single-size loose cartons only. Heuristic results do not prove optimality, load safety, structural support or legal route payload. No pallets or mixed-SKU container solver."
+  "limit": "Planning heuristic only; axle load distribution, moisture barriers, fumigation/pallet certification, and carrier VGM require forwarder confirmation.",
+  "topics": [
+    "container-loading",
+    "3d-visualization",
+    "palletization",
+    "logistics",
+    "web-worker",
+    "react",
+    "vite",
+    "pwa",
+    "open-source"
+  ]
 }

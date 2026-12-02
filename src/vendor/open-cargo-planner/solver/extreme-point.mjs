@@ -55,8 +55,12 @@ function contains(inner      , outer      )          {
  *   T  = occ 上方、尚未被前方条和右侧条覆盖的条
  * 该法优先保留连续侧向通道，让水平旋转箱可在剩余窄条中继续补装。
  */
-function splitSpace(free       , occ      )          {
+function splitSpace(free       , occ      , horizontalSplit = 'y')          {
   const pieces          = [];
+  if (horizontalSplit === 'x') {
+    if (occ.x2 < free.x2 - EPS) pieces.push(makeBox(occ.x2, free.y, free.z, free.x2 - occ.x2, free.width, free.height));
+    if (occ.y2 < free.y2 - EPS) pieces.push(makeBox(free.x, occ.y2, free.z, Math.min(free.x2, occ.x2) - free.x, free.y2 - occ.y2, free.height));
+  } else {
   // Fr：前方条，x、z 沿用 free 全区间，优先保留整条侧向剩余空间
   if (occ.y2 < free.y2 - EPS) {
     pieces.push(makeBox(free.x, occ.y2, free.z, free.length, free.y2 - occ.y2, free.height));
@@ -67,6 +71,7 @@ function splitSpace(free       , occ      )          {
     if (yEnd - free.y > EPS) {
       pieces.push(makeBox(occ.x2, free.y, free.z, free.x2 - occ.x2, yEnd - free.y, free.height));
     }
+  }
   }
   // T：上方条，仅覆盖 occ 左下足迹，避免与前方条和右侧条重叠
   if (occ.z2 < free.z2 - EPS) {
@@ -115,6 +120,7 @@ function normalizeOptions(options                )                        {
     enforceSupport: options?.enforceSupport ?? true,
     enforceTopLoad: options?.enforceTopLoad ?? true,
     maxPlacementsPerContainer: options?.maxPlacementsPerContainer ?? 50000,
+    horizontalSplit: options?.horizontalSplit === 'x' ? 'x' : 'y',
   };
 }
 
@@ -279,7 +285,7 @@ export class LoosePackingSolver {
               nextSpaces.push(sp);
               continue;
             }
-            const pieces = splitSpace(sp, bestCol.box);
+            const pieces = splitSpace(sp, bestCol.box, this.options.horizontalSplit);
             for (const p of pieces) {
               if (run.placed.some((rec) => rec.box !== bestCol.box && contains(p, rec.box))) continue;
               nextSpaces.push(p);

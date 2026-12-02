@@ -1,0 +1,17 @@
+{
+  "name": "Hengliyuan Container Loading Calculator",
+  "short_name": "3D container & pallet load planner",
+  "description": "Compare 20GP, 40GP, 40HC, 20RF, and 40RH container loads in a Web Worker, plan palletized EUR/US/Asia loads or 2–6 SKU mixes, inspect Center-of-Gravity balance, and rotate 3D cutaway views.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#063b33",
+  "icons": [
+    {
+      "src": "./assets/team-cover-en.png",
+      "sizes": "1280x640",
+      "type": "image/png"
+    }
+  ]
+}

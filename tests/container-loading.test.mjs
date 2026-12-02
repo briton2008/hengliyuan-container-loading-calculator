@@ -13,6 +13,16 @@ test('payload applies to the whole column, dunnage is counted once',()=>{
 test('licensed heuristic can improve a uniform grid without losing validation',()=>{
  const d=basis();d.rotation='upright';d.cargo={length:350,width:400,height:500,gross:5};const r=calculateContainer(d).result;assert.equal(r.capacity,336);assert.equal(r.packed,376);assert.equal(r.method,'open-cargo');assert.ok(r.loadGross<=r.payload);
 });
+test('both horizontal partitions preserve a rotated carton in the continuous side gap',()=>{
+ const d=basis();d.container={length:1000,width:800,height:600,doorWidth:800,doorHeight:600,payload:1000};d.cargo={length:600,width:400,height:500,gross:20};
+ assert.equal(calculateContainer(d).result.packed,2);
+ d.rotation='upright';const result=calculateContainer(d).result;
+ assert.equal(result.packed,3);assert.equal(result.method,'open-cargo');
+ const placements=result.scene.placements.map(p=>({x:p.position[0],y:p.position[2],z:p.position[1],orientation:{lengthMm:p.dimension[0],widthMm:p.dimension[2],heightMm:p.dimension[1]}}));
+ assert.equal(validateContainerPlacements(placements,[1000,800,600],[800,600],{weightG:200000,stackable:true},1000),true);
+ assert.ok(placements.every(p=>p.orientation.heightMm===500));
+ d.rotation='any';assert.equal(calculateContainer(d).result.packed,4);
+});
 test('upstream fork caps vertical columns by remaining payload',()=>{
  const product={id:'a',sku:'a',name:'a',lengthMm:100,widthMm:100,heightMm:100,weightG:20000,quantity:20,allowHorizontalRotation:false,allowSideLoading:false,allowUpsideDown:false,mustStayUpright:true,stackable:true,palletPolicy:'forbidden',priority:0};
  const input={id:'qa',mode:'loose',allocationStrategy:'MAX_PIECES',products:[product],palletTypes:[],minimumSupportRatio:1,containerTypes:[{id:'c',code:'c',name:'c',innerLengthMm:100,innerWidthMm:100,innerHeightMm:1000,doorWidthMm:100,doorHeightMm:100,maxPayloadG:90000,quantity:1}]};

@@ -1,5 +1,7 @@
+import {translateJapaneseTool} from "./project-tools-JA.mjs";
 export const containerSlug='container-loading-calculator';
 const text={
+ figure:['FIG 01','FIG 01','FIG 01'],
  cutaway:['Container cutaway','装柜剖视','裝櫃剖視'],
  layers:['Layers','层数','層數'],visibleCartons:['Cartons shown','显示箱数','顯示箱數'],
  layerControl:['Show layers from the floor','从底层逐层查看','從底層逐層查看'],
@@ -42,4 +44,4 @@ const text={
  limits:['This is a preliminary geometric estimate, not an approved loading instruction. Carton strength, centre of gravity, floor loading, door handling, securing, pallet requirements and route limits still need review. Entries stay in this page and clear on refresh.','本结果是初步几何估算，不是批准的装柜指令。货箱强度、重心、地板载荷、进门操作、加固、托盘要求及路线限重仍需复核。输入仅保留在当前页面，刷新会清空。','本結果是初步幾何估算，不是批准的裝櫃指令。貨箱強度、重心、地板載荷、進門操作、加固、托盤要求及路線限重仍需覆核。輸入僅保留在目前頁面，重新整理會清空。'],
  sources:['Container specification sources','柜型参数来源','櫃型參數來源'],license:['Open Cargo Planner · MIT license','Open Cargo Planner · MIT许可','Open Cargo Planner · MIT授權'],cartonLink:['Plan retail units inside a carton','测算零售包装如何装入纸箱','測算零售包裝如何裝入紙箱'],pdfTitle:['CONTAINER LOADING WORKSHEET','集装柜装载估算表','集裝櫃裝載估算表'],scene:['Container loading arrangement','集装柜装载排列示意','集裝櫃裝載排列示意'],
 };
-export const containerCopy=code=>Object.fromEntries(Object.entries(text).map(([k,v])=>[k,v[code==='CN'?1:code==='TC'?2:0]]));
+export const containerCopy=code=>Object.fromEntries(Object.entries(text).map(([k,v])=>[k,code==='JA'?translateJapaneseTool(v[0]):v[code==='CN'?1:code==='TC'?2:0]]));
